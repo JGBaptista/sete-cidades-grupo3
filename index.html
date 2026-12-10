@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Exercício 1, 2, 3 e 4 — versão 0.9 · Sete Cidades · Ponta Delgada · Grupo 3</title>
+<title>Exercício 1, 2, 3 e 4 — versão 1.0 · Sete Cidades · Ponta Delgada · Grupo 3</title>
 <style id="siteFallback" media="all">
 /* ==========================================================================
    Grupo 3 · Sete Cidades — folha de estilo v0.4
@@ -531,12 +531,29 @@ h2.fontes-ex .fx{font-size:.8rem;letter-spacing:.01em;padding:5px 10px;backgroun
 #s-ex4 .fotos.contexto .foto:first-child{grid-column:1/-1}
 #s-ex4 .fotos.contexto .foto:first-child img{aspect-ratio:auto;height:auto}
 #s-ex4 .fotos.contexto .foto img{aspect-ratio:16/10}
-@media(max-width:760px){#s-ex4 .fotos.contexto{grid-template-columns:1fr}}</style>
+@media(max-width:760px){#s-ex4 .fotos.contexto{grid-template-columns:1fr}}
+/* ---------- v1.0 — resistência e divisória entre secções ---------- */
+.gate{position:fixed;left:50%;bottom:26px;z-index:70;transform:translate(-50%,16px);display:flex;flex-direction:column;align-items:center;gap:8px;
+  padding:14px 22px 12px;background:var(--bg);border:1px solid var(--line-strong);opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;min-width:240px}
+.gate.show{opacity:1;transform:translate(-50%,0)}
+.gate.up{bottom:auto;top:72px;transform:translate(-50%,-16px)}
+.gate.up.show{transform:translate(-50%,0)}
+.gate-lbl{font-size:.9rem;font-weight:500;text-transform:uppercase;letter-spacing:-.005em;color:var(--txt)}
+.gate-dir{display:inline-block;margin-right:4px}
+.gate-bar{display:block;width:100%;height:2px;background:var(--line)}
+.gate-bar i{display:block;height:100%;background:var(--accent-2);transform-origin:left;transform:scaleX(0);transition:transform .08s linear}
+.gate-hint{font-size:.66rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.divisoria{--band:color-mix(in srgb,var(--txt) 6%,var(--bg));position:relative;height:46vh;min-height:260px;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(to bottom,transparent 0%,var(--band) 38%,var(--band) 62%,transparent 100%)}
+.div-lbl{display:flex;align-items:center;gap:16px;font-size:.7rem;font-weight:400;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);opacity:.75}
+.div-lbl::before,.div-lbl::after{content:"";width:56px;height:1px;background:var(--line-strong)}
+@media print{.gate,.divisoria{display:none!important}}</style>
 </head>
 <body>
 <div class="pg-inicio" id="inicio">
 <section class="hero" id="top"><img class="bg" src="FOTOS%20EX.3/sete%20cidades_vista%20aerea.jpg" alt="Lagoa Azul e Lagoa Verde, Sete Cidades"><div class="shade"></div><div class="hero-inner"><div class="grupo-id"><span class="g">GRUPO 3</span><span class="n">Belisa Correia · João Baptista · Lia Magalhães</span><span class="c">Inteligência Artificial Aplicada na Arquitetura · 2026</span></div><div class="eyebrow">Rua Atlântida – Sete Cidades – Açores</div><div class="hero-title">Entre cratera e cidade</div><p class="hero-sub">Aldeia de 701 habitantes na caldeira, entre a Lagoa Azul e a encosta – estudo detalhado do local, experiência de imagem AI e enquadramento técnico e legal.</p></div><a class="scroll-hint" href="#ex1">Exercícios<b>↓</b></a></section>
 </div>
+<div class="divisoria" id="div-ex" aria-hidden="true"><span class="div-lbl">Exercícios</span></div>
 <nav class="topnav" id="mainnav"><a class="brand" href="#top">GRUPO 3 <span>- SETE CIDADES</span></a><a class="nav opt" href="#top">Início</a><div class="ex-tabs"><button class="arr" data-move="-1" aria-label="Exercício anterior">&lsaquo;</button><button class="tab" data-go="0">Ex.1</button><button class="tab" data-go="1">Ex.2</button><button class="tab" data-go="2">Ex.3</button><button class="tab" data-go="3">Ex.4</button><button class="arr" data-move="1" aria-label="Exercício seguinte">&rsaquo;</button></div><a class="nav" href="#fontes-pg" style="margin-left:auto">Fontes</a><button id="themeBtn" title="Alternar claro/escuro">Dark</button></nav>
 <button class="side-arrow l" data-move="-1" aria-label="Exercício anterior">&lsaquo;<small id="lblPrev"></small></button>
 <button class="side-arrow r" data-move="1" aria-label="Exercício seguinte">&rsaquo;<small id="lblNext"></small></button>
@@ -1451,6 +1468,7 @@ Na planta indiquei o ponto de vista ( uma seta a vermelho ) para onde eu queria 
  <p class="foot">Modelo: Lagoa Sete Cidades.pln (Archicad 29). Madeiras de origem portuguesa: criptoméria dos Açores, castanho e carvalho do continente. Na axonometria, a gravilha é mostrada só sob o edifício.</p>
 </div></div>
 </main>
+<div class="divisoria" id="div-fontes" aria-hidden="true"><span class="div-lbl">Bibliografia e Fontes</span></div>
 <section id="fontes-pg"><div class="container">
 <div class="slide-tag">Bibliografia, fontes e uso de IA</div>
 <h1>Bibliografia e Fontes</h1>
@@ -1712,5 +1730,58 @@ sheet.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventD
 </script>
 <script>(function(){var b=document.querySelector('.ex3-all');var all=document.querySelectorAll('.ex3-sec');function label(){var any=[].some.call(all,function(d){return !d.open;});b.textContent=any?'Expandir tudo':'Recolher tudo';}
 if(b){b.addEventListener('click',function(){var open=[].some.call(all,function(d){return !d.open;});all.forEach(function(d){d.open=open;});label();});all.forEach(function(d){d.addEventListener('toggle',label);});}
-window.addEventListener('beforeprint',function(){document.querySelectorAll('details').forEach(function(d){d.open=true;});});})();</script></body>
+window.addEventListener('beforeprint',function(){document.querySelectorAll('details').forEach(function(d){d.open=true;});});})();</script><div class="gate" id="gate" aria-hidden="true"><span class="gate-lbl"><span class="gate-dir">↓</span> <span class="gate-txt">Exercícios</span></span><span class="gate-bar"><i></i></span><span class="gate-hint">continue a deslizar</span></div>
+<script>(function(){
+/* Divisórias com travão: ao chegar a uma banda de separação a página para com a
+   banda à vista; um deslizar "de embalo" (inércia) não a atravessa — só um novo
+   gesto, mantido até a barra encher, passa à secção seguinte. */
+var gate=document.getElementById('gate'),bar=gate.querySelector('.gate-bar i'),txt=gate.querySelector('.gate-txt'),dir=gate.querySelector('.gate-dir'),hint=gate.querySelector('.gate-hint');
+var nav=document.getElementById('mainnav');
+var NEED_WHEEL=1200,NEED_TOUCH=520,MAX_STEP=110,GAP=220;
+var acc=0,accDir=0,active=null,armed=false,lock=0,idle=null,lastWheel=0,touching=false,lastTouchEnd=0,lastY=window.scrollY;
+function B(){var y=window.scrollY,H=window.innerHeight,nh=nav.offsetHeight;
+  var a=document.getElementById('div-ex').getBoundingClientRect(),b=document.getElementById('div-fontes').getBoundingClientRect();
+  var at=a.top+y,ab=a.bottom+y,bt=b.top+y,bb=b.bottom+y;
+  return [{downStop:Math.max(0,ab-H),downTo:ab,upStop:at,upTo:0,down:'Exercícios',up:'Início'},
+          {downStop:Math.max(0,bb-H),downTo:bb-nh,upStop:bt-nh,upTo:Math.max(0,bt-H),down:'Bibliografia e Fontes',up:'Exercícios'}];}
+function hide(){gate.classList.remove('show');acc=0;accDir=0;active=null;armed=false;bar.style.transform='scaleX(0)';}
+function show(b,d,p){gate.classList.toggle('up',d<0);dir.textContent=d>0?'↓':'↑';txt.textContent=d>0?b.down:b.up;
+  hint.textContent=armed?'continue a deslizar':'deslize de novo para passar';
+  bar.style.transform='scaleX('+Math.min(1,p).toFixed(3)+')';gate.classList.add('show');}
+function go(y){lock=Date.now()+1100;hide();window.scrollTo({top:Math.max(0,y),behavior:'smooth'});}
+function blocked(t){if(document.querySelector('#lightbox.open,#ex2-lightbox.open'))return true;
+  for(var el=t;el&&el!==document.body;el=el.parentElement){if(el.tagName==='CANVAS')return true;var s=getComputedStyle(el);if(/(auto|scroll)/.test(s.overflowY)&&el.scrollHeight>el.clientHeight+2)return true;}return false;}
+/* devolve true se o movimento foi travado; fresh = início de um gesto novo */
+function handle(delta,need,fresh){
+  if(Date.now()<lock)return true;
+  var y=window.scrollY,L=B(),d=delta>0?1:-1;
+  for(var i=0;i<L.length;i++){var b=L[i],stop=d>0?b.downStop:b.upStop;
+    var hit=d>0?(y<=stop+1&&y+delta>stop):(y>=stop-1&&y+delta<stop);
+    if(!hit)continue;
+    if(accDir!==d||active!==i){acc=0;accDir=d;active=i;armed=Math.abs(y-stop)<=1&&fresh;}
+    else if(fresh)armed=true;
+    if(Math.abs(y-stop)>1)window.scrollTo({top:stop,behavior:'auto'});
+    if(armed)acc+=Math.min(Math.abs(delta),MAX_STEP);
+    if(acc>=need)go(d>0?b.downTo:b.upTo);else show(b,d,acc/need);
+    return true;}
+  return false;}
+function arm(){clearTimeout(idle);idle=setTimeout(hide,2000);}
+window.addEventListener('wheel',function(e){if(e.ctrlKey||e.defaultPrevented||Math.abs(e.deltaY)<Math.abs(e.deltaX)||blocked(e.target))return;
+  var now=Date.now(),fresh=now-lastWheel>GAP;lastWheel=now;
+  var dy=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?window.innerHeight:1);
+  if(handle(dy,NEED_WHEEL,fresh)){e.preventDefault();arm();}},{passive:false});
+var ty=null,tFresh=false;
+window.addEventListener('touchstart',function(e){touching=true;tFresh=true;ty=e.touches.length===1&&!blocked(e.target)?e.touches[0].clientY:null;},{passive:true});
+window.addEventListener('touchmove',function(e){if(ty===null)return;var y=e.touches[0].clientY,dy=ty-y;ty=y;
+  if(handle(dy,NEED_TOUCH,tFresh)){e.preventDefault();arm();}tFresh=false;},{passive:false});
+window.addEventListener('touchend',function(){ty=null;touching=false;lastTouchEnd=Date.now();},{passive:true});
+/* inércia do toque (não passa por touchmove): se atravessar uma divisória, prende-a */
+window.addEventListener('scroll',function(){var y=window.scrollY,py=lastY;lastY=y;
+  if(touching||Date.now()<lock||Date.now()-lastTouchEnd>2500)return;
+  var L=B();for(var i=0;i<L.length;i++){var b=L[i];
+    if(y>py&&py<=b.downStop+1&&y>b.downStop){window.scrollTo({top:b.downStop,behavior:'auto'});lastY=b.downStop;return;}
+    if(y<py&&py>=b.upStop-1&&y<b.upStop){window.scrollTo({top:b.upStop,behavior:'auto'});lastY=b.upStop;return;}}},{passive:true});
+})();</script>
+
+</body>
 </html>
