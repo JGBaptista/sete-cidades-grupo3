@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Exercício 1, 2, 3 e 4 — versão 0.7 · Sete Cidades · Ponta Delgada · Grupo 3</title>
+<title>Exercício 1, 2, 3 e 4 — versão 0.8 · Sete Cidades · Ponta Delgada · Grupo 3</title>
 <style id="siteFallback" media="all">
 /* ==========================================================================
    Grupo 3 · Sete Cidades — folha de estilo v0.4
@@ -524,7 +524,14 @@ h2.fontes-ex .fx{font-size:.8rem;letter-spacing:.01em;padding:5px 10px;backgroun
 #ex4-renders{margin-top:72px}
 #s-ex4 .fotos.renders{grid-template-columns:repeat(2,1fr)}
 #s-ex4 .fotos.renders .foto img{aspect-ratio:16/9}
-@media(max-width:760px){#s-ex4 .fotos.renders{grid-template-columns:1fr}}</style>
+@media(max-width:760px){#s-ex4 .fotos.renders{grid-template-columns:1fr}}
+/* ---------- v0.8 — contexto Archicad no Ex.4 ---------- */
+#ex4-contexto{margin-top:72px}
+#s-ex4 .fotos.contexto{grid-template-columns:repeat(2,1fr)}
+#s-ex4 .fotos.contexto .foto:first-child{grid-column:1/-1}
+#s-ex4 .fotos.contexto .foto:first-child img{aspect-ratio:auto;height:auto}
+#s-ex4 .fotos.contexto .foto img{aspect-ratio:16/10}
+@media(max-width:760px){#s-ex4 .fotos.contexto{grid-template-columns:1fr}}</style>
 </head>
 <body>
 <div class="pg-inicio" id="inicio">
@@ -1414,6 +1421,15 @@ Na planta indiquei o ponto de vista ( uma seta a vermelho ) para onde eu queria 
   <span class="hint">Arraste para rodar, roda do rato para aproximar. Abra um conjunto para ver os materiais.</span>
  </div>
 
+<section id="ex4-contexto">
+<h2 id="ex4-contexto-t">Contexto no Archicad</h2>
+<p class="lead">O clube foi modelado dentro de um modelo do lugar construído no Archicad: o terreno da caldeira com as lagoas, a rede viária, o edificado da aldeia e as manchas de vegetação. Clique numa imagem para a ampliar.</p>
+<div class="fotos contexto">
+<div class="foto"><img src="FOTOS%20EX.4/contexto%2001%20-%20caldeira.png" alt="Modelo Archicad da caldeira das Sete Cidades com as lagoas e a rede viária" loading="lazy"><div class="legenda"><strong>01 · Caldeira</strong> — o modelo do terreno da caldeira das Sete Cidades, com as lagoas, as estradas e a aldeia na margem.</div></div>
+<div class="foto"><img src="FOTOS%20EX.4/contexto%2002%20-%20aldeia.png" alt="Modelo Archicad da aldeia das Sete Cidades e da margem da lagoa" loading="lazy"><div class="legenda"><strong>02 · Aldeia e margem</strong> — o edificado e as vias da aldeia, as manchas florestais e a posição do clube junto à água.</div></div>
+<div class="foto"><img src="FOTOS%20EX.4/contexto%2003%20-%20parcela.webp" alt="Modelo Archicad da parcela do clube náutico junto à lagoa" loading="lazy"><div class="legenda"><strong>03 · Parcela</strong> — o clube náutico na parcela, com o acesso pela estrada, o estacionamento e o pontão sobre a lagoa.</div></div>
+</div>
+</section>
 <section id="ex4-renders">
 <h2 id="ex4-renders-t">Renders</h2>
 <p class="lead">Quatro vistas do clube náutico produzidas em Twinmotion a partir do modelo Archicad. Clique numa imagem para a ampliar.</p>
@@ -1471,6 +1487,7 @@ Na planta indiquei o ponto de vista ( uma seta a vermelho ) para onde eu queria 
 <h2 id="fontes-ex4" class="fontes-ex"><span class="fx">Ex.4</span>Clube Náutico da Lagoa das Sete Cidades</h2>
 <div class="bloco"><ol>
 <li><strong>Modelo:</strong> Lagoa Sete Cidades.pln (Archicad 29) — origem da axonometria explodida 3D e das peças desenhadas (planta, cortes e contexto).</li>
+<li><strong>Contexto:</strong> modelo do lugar no Archicad — terreno da caldeira, lagoas, rede viária, edificado da aldeia e vegetação.</li>
 <li><strong>Renders:</strong> Twinmotion, a partir do mesmo modelo — vistas Aérea, Lagoa, Deck e Chegada.</li>
 <li><strong>Materiais:</strong> madeiras de origem portuguesa — criptoméria dos Açores, castanho e carvalho do continente; cobertura em basalto açoriano.</li>
 </ol></div>
